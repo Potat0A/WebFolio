@@ -1,0 +1,966 @@
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    user-select: none;
+    transition: background 0.3s ease;
+}
+
+/* ============================================
+   LIGHT MODE (DEFAULT)
+   ============================================ */
+body.light-mode {
+    background: linear-gradient(180deg, #C7E4FF 0%, #A0D2FF 100%);
+}
+
+body.light-mode .theme-dark {
+    display: none;
+}
+
+body.light-mode .theme-light {
+    display: block;
+}
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+body.dark-mode {
+    background: linear-gradient(180deg, #1a1a1a 0%, #0C3256 60%, #356586 90%, #4a7a9f 100%);
+}
+
+body.dark-mode .theme-light {
+    display: none;
+}
+
+body.dark-mode .theme-dark {
+    display: block;
+}
+
+/* ============================================
+   TOP NAVIGATION
+   ============================================ */
+.top-nav {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 1000;
+    display: flex;
+    gap: 8px;
+}
+
+.nav-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    transition: transform 0.2s ease;
+}
+
+.nav-icon:hover {
+    transform: scale(1.1);
+}
+
+.nav-icon:active {
+    transform: scale(0.9);
+}
+
+.nav-icon img {
+    display: block;
+    width: 32px;
+    height: 32px;
+}
+
+/* ============================================
+   STAR ICON
+   ============================================ */
+.star-button {
+    position: fixed;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.2s ease;
+}
+
+.star-button:hover {
+    transform: translateX(-50%) scale(1.15);
+}
+
+.star-button:active {
+    transform: translateX(-50%) scale(0.95);
+}
+
+.star-button img {
+    width: 64px;
+    height: 64px;
+    display: block;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* ============================================
+   WINDOWS
+   ============================================ */
+.window {
+    position: fixed;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    z-index: 10;
+    transition: box-shadow 0.2s ease;
+}
+
+.window:active {
+    z-index: 100;
+}
+
+.light-mode .window {
+    background: white;
+    border: 2px solid #e5e7eb;
+}
+
+.dark-mode .window {
+    background: #1e3a5f;
+    border: 2px solid #4a7a9f;
+}
+
+.dark-mode .window.downloads-window {
+    background: #5ba3d0;
+    border: 2px solid #7dd3fc;
+}
+
+/* Window Title Bar */
+.window-titlebar {
+    background: #4a5568;
+    color: white;
+    padding: 12px 16px;
+    cursor: move;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    user-select: none;
+}
+
+.dark-mode .window-titlebar {
+    background: #2d3748;
+    border-bottom: 1px solid #4a7a9f;
+}
+
+.downloads-titlebar {
+    background: #5ba3d0 !important;
+    color: white !important;
+}
+
+.dark-mode .downloads-titlebar {
+    background: #4a9ec8 !important;
+    color: white !important;
+}
+
+.window-title {
+    font-size: 16px;
+}
+
+.window-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+    padding: 0 8px;
+    transition: transform 0.2s ease;
+}
+
+.window-close:hover {
+    transform: scale(1.2);
+}
+
+.window-close:active {
+    transform: scale(0.9);
+}
+
+/* Window Content */
+.window-content {
+    padding: 24px;
+}
+
+.window-content.scrollable {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.dark-mode .window-content {
+    color: white;
+}
+
+/* Home Window Specific */
+#home-window {
+    width: 90vw;
+    max-width: 700px;
+    pointer-events: auto;
+}
+
+#home-window .window-titlebar {
+    cursor: default !important;
+}
+
+.home-content {
+    text-align: center;
+    padding: 48px 32px;
+}
+
+.dark-mode .home-content {
+    background: #1e3a5f;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2d3748;
+}
+
+.dark-mode .hero-title {
+    color: white;
+}
+
+.hero-title .highlight {
+    color: #ff8c00;
+    font-weight: 700;
+}
+
+.dark-mode .hero-title .highlight {
+    color: #7dd3fc;
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    color: #4a5568;
+    margin-bottom: 32px;
+}
+
+.dark-mode .hero-subtitle {
+    color: #cbd5e0;
+}
+
+/* Icon Grid */
+.icon-grid {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    transition: transform 0.2s ease;
+}
+
+.icon-btn:hover {
+    transform: scale(1.1);
+}
+
+.icon-btn:active {
+    transform: scale(0.95);
+}
+
+.icon-btn img {
+    width: 64px;
+    height: 64px;
+    display: block;
+}
+
+.icon-btn span {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 14px;
+    color: #4a5568;
+}
+
+.dark-mode .icon-btn span {
+    color: white;
+}
+
+/* Content Windows */
+.content-window {
+    width: 90vw;
+    max-width: 600px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.large-window {
+    max-width: 800px;
+}
+
+/* ============================================
+   CONTENT SECTIONS
+   ============================================ */
+h2, h3 {
+    font-family: 'Courier New', monospace;
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+.dark-mode h2, .dark-mode h3 {
+    color: white;
+}
+
+p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+ul {
+    margin-left: 24px;
+    margin-bottom: 12px;
+}
+
+li {
+    margin-bottom: 4px;
+    line-height: 1.6;
+}
+
+a {
+    color: #ff8c00;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.dark-mode a {
+    color: #7dd3fc;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 24px 0;
+}
+
+.dark-mode hr {
+    border-top-color: #4a7a9f;
+}
+
+/* About Section */
+.about-header {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.name-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff8c00;
+    margin-bottom: 8px;
+}
+
+.dark-mode .name-title {
+    color: #7dd3fc;
+}
+
+.name-chinese {
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.about-subtitle {
+    font-size: 16px;
+    color: #4a5568;
+}
+
+.dark-mode .about-subtitle {
+    color: #cbd5e0;
+}
+
+.quote-block {
+    border-left: 4px solid #e5e7eb;
+    padding-left: 16px;
+    margin: 16px 0;
+}
+
+.dark-mode .quote-block {
+    border-left-color: #4a7a9f;
+}
+
+.highlight-text {
+    color: #ff8c00;
+    font-weight: bold;
+}
+
+.dark-mode .highlight-text {
+    color: #7dd3fc;
+}
+
+.small-text {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.dark-mode .small-text {
+    color: #9ca3af;
+}
+
+/* Links Grid */
+.links-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.link-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.link-item:hover {
+    background: #f3f4f6;
+    transform: scale(1.05);
+}
+
+.dark-mode .link-item {
+    border-color: #4a7a9f;
+}
+
+.dark-mode .link-item:hover {
+    background: #2d4a6a;
+}
+
+.link-item img {
+    width: 64px;
+    height: 64px;
+}
+
+.link-item span {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 14px;
+    color: #4a5568;
+}
+
+.dark-mode .link-item span {
+    color: white;
+}
+
+/* Work Section */
+.work-notice {
+    background: #fef3c7;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+.dark-mode .work-notice {
+    background: #2d4a6a;
+}
+
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.tag {
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .tag {
+    background: #2d4a6a;
+    border-color: #4a7a9f;
+    color: white;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.gallery-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+}
+
+/* FAQ Section */
+.faq-item {
+    margin-bottom: 16px;
+}
+
+.faq-question {
+    width: 100%;
+    background: #fef3c7;
+    border: 1px solid #e5e7eb;
+    padding: 16px;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.faq-question:hover {
+    background: #fde68a;
+}
+
+.dark-mode .faq-question {
+    background: #2d4a6a;
+    border-color: #4a7a9f;
+    color: white;
+}
+
+.dark-mode .faq-question:hover {
+    background: #3d5a7a;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 500px;
+    padding-top: 12px;
+}
+
+/* Contact Section */
+.contact-content {
+    text-align: center;
+}
+
+.contact-content h2 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.email-graphic {
+    width: 200px;
+    margin: 24px 0;
+}
+
+.email-copy {
+    color: #ff8c00;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.email-copy:hover {
+    text-decoration: underline;
+}
+
+.dark-mode .email-copy {
+    color: #7dd3fc;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: #ff8c00;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 16px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #ff9f29;
+    transform: scale(1.05);
+}
+
+.dark-mode .btn-primary {
+    background: #7dd3fc;
+    color: #1a1a1a;
+}
+
+.dark-mode .btn-primary:hover {
+    background: #a5e3ff;
+}
+
+/* Downloads Section */
+.downloads-content {
+    background: #5ba3d0;
+    color: white;
+}
+
+.downloads-notice {
+    background: #4a8fba;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.downloads-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.download-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.download-thumb {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.download-item h4 {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    margin: 8px 0;
+    color: #2d3748;
+}
+
+.download-type {
+    color: #1e3a5f;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.download-card {
+    background: #4a8fba;
+    padding: 12px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.download-desc {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.download-icons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.download-icons a {
+    transition: transform 0.2s ease;
+}
+
+.download-icons a:hover {
+    transform: scale(1.1);
+}
+
+.download-icons img {
+    width: 32px;
+    height: 32px;
+}
+
+/* ============================================
+   GALLERY LIGHTBOX
+   ============================================ */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 48px;
+    cursor: pointer;
+    z-index: 2001;
+}
+
+.lightbox-close:hover {
+    transform: scale(1.2);
+}
+
+#lightbox-image {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+#lightbox-caption {
+    color: white;
+    margin-top: 24px;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* ============================================
+   FROGGERT
+   ============================================ */
+.froggert {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 50;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    animation: bobbing 3s ease-in-out infinite;
+    transition: transform 0.2s ease;
+}
+
+.froggert:hover {
+    transform: scale(1.1);
+    animation: none;
+}
+
+.froggert:active {
+    transform: scale(0.95);
+}
+
+.froggert img {
+    width: 180px;
+    height: auto;
+    display: block;
+    background: transparent !important;
+}
+
+@keyframes bobbing {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+.scrollable::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scrollable::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.scrollable::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 4px;
+}
+
+.scrollable::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+.dark-mode .scrollable::-webkit-scrollbar-track {
+    background: #2d4a6a;
+}
+
+.dark-mode .scrollable::-webkit-scrollbar-thumb {
+    background: #4a7a9f;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .icon-grid {
+        gap: 16px;
+    }
+
+    .icon-btn img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .links-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .downloads-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .froggert img {
+        width: 120px;
+    }
+
+    .content-window {
+        width: 95vw !important;
+    }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.hidden {
+    display: none !important;
+}
+
+.no-select {
+    user-select: none;
+}
+
+/* ============================================
+   COPYRIGHT FOOTER
+   ============================================ */
+.copyright-footer {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: #4a5568;
+    text-align: center;
+    z-index: 30;
+    pointer-events: none;
+}
+
+.dark-mode .copyright-footer {
+    color: #cbd5e0;
+}
+
+/* ============================================
+   IMAGE TRANSPARENCY & HOVER EFFECTS
+   ============================================ */
+/* Make all images transparent by default */
+img {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Ensure icons and character images are transparent */
+.nav-icon img,
+.star-button img,
+.icon-btn img,
+.link-item img,
+.froggert img,
+.social-icon img,
+.download-icons img {
+    background: none !important;
+    background-color: transparent !important;
+}
+
+/* Hover expansion for ALL icons/images */
+.nav-icon:hover {
+    transform: scale(1.15);
+}
+
+.icon-btn:hover {
+    transform: scale(1.15);
+}
+
+.link-item:hover {
+    transform: scale(1.1);
+}
+
+.social-icon:hover {
+    transform: scale(1.15);
+}
+
+.gallery-img:hover {
+    transform: scale(1.08);
+}

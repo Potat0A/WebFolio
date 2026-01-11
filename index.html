@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>henry's desktop</title>
+    <meta name="description" content="welcome to my desktop!">
+
+    <!-- Howler.js for sound -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="light-mode">
+    <!-- Top Navigation Icons -->
+    <nav class="top-nav">
+        <button id="theme-toggle" class="nav-icon" title="Toggle theme">
+            <img id="theme-icon-light" src="static/img/dark_mode_light.jpg" alt="sun" width="32" height="32" class="theme-light" />
+            <img id="theme-icon-dark" src="static/img/dark_mode_dark.jpg" alt="moon" width="32" height="32" class="theme-dark" />
+        </button>
+        <button id="sound-toggle" class="nav-icon" title="Toggle sound">
+            <img src="static/img/sfx_on_light.webp" alt="sound on" width="32" height="32" class="theme-light" />
+            <img src="static/img/sfx_on_dark.webp" alt="sound on" width="32" height="32" class="theme-dark" />
+        </button>
+    </nav>
+
+    <!-- Star Icon (Downloads) -->
+    <button id="star-icon" class="star-button" title="fun stuff!">
+        <img src="static/img/icon_star.jpg" alt="star" width="64" height="64" class="theme-light" />
+        <img src="static/img/icon_star_dark.webp" alt="star" width="64" height="64" class="theme-dark" />
+    </button>
+
+    <!-- Home Window -->
+    <div id="home-window" class="window" style="left: 50%; top: 50%; transform: translate(-50%, -50%);">
+        <div class="window-titlebar" data-window="home-window">
+            <span class="window-title">home</span>
+        </div>
+        <div class="window-content home-content">
+            <h1 class="hero-title">hi! <span class="highlight">i'm Henry</span></h1>
+            <p class="hero-subtitle">Game/Software Developer</p>
+
+            <div class="icon-grid">
+                <button class="icon-btn" data-window-open="about">
+                    <img src="static/img/icon_about.jpg" alt="about" class="theme-light" />
+                    <img src="static/img/icon_about_dark.jpg" alt="about" class="theme-dark" />
+                    <span>about</span>
+                </button>
+                <button class="icon-btn" data-window-open="links">
+                    <img src="static/img/icon_links.jpg" alt="links" class="theme-light" />
+                    <img src="static/img/icon_links_dark.jpg" alt="links" class="theme-dark" />
+                    <span>links</span>
+                </button>
+                <button class="icon-btn" data-window-open="work">
+                    <img src="static/img/icon_work.jpg" alt="work" class="theme-light" />
+                    <img src="static/img/icon_work_dark.jpg" alt="work" class="theme-dark" />
+                    <span>work</span>
+                </button>
+                <button class="icon-btn" data-window-open="faq">
+                    <img src="static/img/icon_faq.webp" alt="faq" class="theme-light" />
+                    <img src="static/img/icon_faq_dark.webp" alt="faq" class="theme-dark" />
+                    <span>faq</span>
+                </button>
+                <button class="icon-btn" data-window-open="contact">
+                    <img src="static/img/icon_contact.jpg" alt="contact" class="theme-light" />
+                    <img src="static/img/icon_contact_dark.webp" alt="contact" class="theme-dark" />
+                    <span>contact</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Window -->
+    <div id="about-window" class="window content-window" style="display: none;">
+        <div class="window-titlebar" data-window="about-window">
+            <span class="window-title">about</span>
+            <button class="window-close" data-close="about-window">[x]</button>
+        </div>
+        <div class="window-content scrollable">
+            <div class="about-header">
+                <img src="static/img/avatar.jpg" alt="avatar" class="avatar" />
+                <div class="about-info">
+                    <h2 class="name-title">Shanjev Henry B</h2>
+                    <p class="about-subtitle">Software/Game Dev Freelance <br />Former game dev for <a>Ascension (Roblox)</a></p>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="content-section">
+                <p>hi! i'm Henry, a software dev. i...</p>
+                <ul>
+                    <li>create scripts that make my life easier,</li>
+                    <li>create my own games,</li>
+                    <li>create website wireframes,</li>
+                    <li>do frontend web development, and</li>
+                    <li>hates vibe coding but admits AI is useful</li>
+                </ul>
+                <p>interested in working with me? send me an email <a href="mailto:katzinlimbo@proton.me">here</a>! :)</p>
+
+                <h3>EDUCATION</h3>
+                <div class="quote-block">
+                    <p class="education-degree">Taking A Diploma in Business & Financial Tech</p>
+                    <span class="education-note">NYP</span>
+                </div>
+
+                <h3>OTHER INTERESTS</h3>
+                <ul>
+                    <li>learning more skills</li>
+                    <li>tinkering with networks/hardware</li>
+                    <li>D&D</li>
+                    <li>Warhammer Franchise heheh</li>
+                    <li>lifting heavy weights is fun :)</li>
+                </ul>
+
+                <h3>LANGUAGE PROFICIENCY</h3>
+                <div class="quote-block">
+                    <p>i have native fluency in <span class="highlight-text">English</span>.</p>
+                    <p class="small-text">i can speak conversational mandarin, but i'm not proficient in aspects of writing & reading</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Links Window -->
+    <div id="links-window" class="window content-window" style="display: none;">
+        <div class="window-titlebar" data-window="links-window">
+            <span class="window-title">links</span>
+            <button class="window-close" data-close="links-window">[x]</button>
+        </div>
+        <div class="window-content scrollable">
+            <div class="links-grid">
+                <a href="https://twitter.com/DevHorrible" target="_blank" rel="noopener noreferrer" class="link-item">
+                    <img src="static/img/icon_twitter_solid.jpg" alt="twitter" class="theme-light" />
+                    <img src="static/img/icon_twitter_solid_dark.webp" alt="twitter" class="theme-dark" />
+                    <span>twitter</span>
+                </a>
+                <a href="https://github.com/Potat0A" target="_blank" rel="noopener noreferrer" class="link-item">
+                    <img src="static/img/icon_github_light.png" alt="github" class="theme-light" />
+                    <img src="static/img/icon_github_dark.png" alt="github" class="theme-dark" />
+                    <span>github</span>
+                </a>
+                <a href="https://ko-fi.com/horribledev" target="_blank" rel="noopener noreferrer" class="link-item">
+                    <img src="static/img/icon_kofi.jpg" alt="ko-fi" class="theme-light" />
+                    <img src="static/img/icon_kofi_dark.jpg" alt="ko-fi" class="theme-dark" />
+                    <span>ko-fi</span>
+                </a>
+                <a href="https://discord.gg/2XCrZWJG5W" target="_blank" rel="noopener noreferrer" class="link-item">
+                    <img src="static/img/icon_discord.jpg" alt="discord" class="theme-light" />
+                    <img src="static/img/icon_discord_dark.jpg" alt="discord" class="theme-dark" />
+                    <span>discord</span>
+                </a>
+                <!---a href="https://www.instagram.com/_yapsharlene/" target="_blank" rel="noopener noreferrer" class="link-item">
+                    <img src="static/img/icon_ig_solid.jpg" alt="instagram" class="theme-light" />
+                    <img src="static/img/icon_ig_solid_dark.webp" alt="instagram" class="theme-dark" />
+                    <span>instagram</span>
+                <---/a--->
+                <a href="https://stackoverflow.com/users/32184549/horribledev" target="_blank" rel="noopener noreferrer" class="link-item">
+                    <img src="static/img/icon_stack.png" alt="stack" class="theme-light" />
+                    <img src="static/img/icon_stack.png" alt="stack" class="theme-dark" />
+                    <span>stack</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Work Window -->
+    <div id="work-window" class="window content-window large-window" style="display: none;">
+        <div class="window-titlebar" data-window="work-window">
+            <span class="window-title">work</span>
+            <button class="window-close" data-close="work-window">[x]</button>
+        </div>
+        <div class="window-content scrollable">
+            <div class="work-notice">
+                <b>Accepting work offers via my <a href="mailto:katzinlimbo@proton.me">work email!</a></b><br />
+                I do mainly web design, and web/app development. :)
+            </div>
+
+            <h3>TOOLS</h3>
+            <div class="tags-container">
+                <span class="tag">Adobe Photoshop/GIMP</span>
+                <span class="tag">DaVinci Resolve</span>
+                <span class="tag">Blender</span>
+                <span class="tag">Unity 2D/3D</span>
+                <span class="tag">Godot</span>
+                <span class="tag">Figma</span>
+                <span class="tag">Roblox Studio</span>
+            </div>
+
+            <h3>DEVELOPMENT</h3>
+            <div class="tags-container">
+                <span class="tag">C#</span>
+                <span class="tag">C++</span>
+                <span class="tag">Luau</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">HTML/CSS</span>
+                <span class="tag">React</span>
+                <span class="tag">Next.js</span>
+                <span class="tag">Python</span>
+            </div>
+
+            <hr />
+
+            <h3>PROJECTS</h3>
+            <div class="gallery-grid">
+                <img src="static/img/Hotel.png" alt="Hotel Website Wifrefame" class="gallery-img" data-caption="Figma Wireframe of a Hotel Website" />
+                <img src="static/img/CP.png" alt="CulinaryPursuit" class="gallery-img" data-caption="CulinaryPursuit is a project that was made to help home chefs achieve their dreams of owning their own business without an exorbitant amount of capital" />
+                <img src="static/img/Mundo's_Kicks.png" alt="Mundo's Kicks" class="gallery-img" data-caption="My first try at actually making a website which got me into frontend developemt" />
+                <img src="static/img/inventory.jpg" alt="inventory" class="gallery-img" data-caption="My inventory system that I created for Ascension" />
+                <img src="static/img/snippet.png" alt="funny code snippet" class="gallery-img" data-caption="reason i suffered at night" />
+            </div>
+            <!---p class="small-text">See more on <a href="https://instagram.com/_yapsharlene" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="https://twitter.com/_yapsharlene" target="_blank" rel="noopener noreferrer">Twitter</a></p--->
+        </div>
+    </div>
+
+    <!-- FAQ Window -->
+    <div id="faq-window" class="window content-window" style="display: none;">
+        <div class="window-titlebar" data-window="faq-window">
+            <span class="window-title">faq</span>
+            <button class="window-close" data-close="faq-window">[x]</button>
+        </div>
+        <div class="window-content scrollable">
+            <div class="faq-item">
+                <button class="faq-question">what software do you use?</button>
+                <div class="faq-answer">
+                    <ul>
+                        <li><b>game engines:</b> Godot</li>
+                        <li><b>IDE:</b> VSCodium, Visual Studio</li>
+                        <li><b>3D:</b> Blender</li>
+                        <li>feel free to check the rest of the tools i use in the Work window!</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">are your commissions open?</button>
+                <div class="faq-answer">
+                    <ul>
+                        <li>for commission work, please contact me via my <a href="mailto:katzinlimbo@proton.me">work email</a>.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">who is the frog?</button>
+                <div class="faq-answer">
+                    <ul>
+                        <li><b>froggert !!</b></li>
+                        <li>he is an adorable lil guy that was made by sharyap which inspiried me to make this portfolio, he is a frog with a daisy on his head :)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Window -->
+    <div id="contact-window" class="window content-window" style="display: none;">
+        <div class="window-titlebar" data-window="contact-window">
+            <span class="window-title">contact</span>
+            <button class="window-close" data-close="contact-window">[x]</button>
+        </div>
+        <div class="window-content scrollable contact-content">
+            <h2>yayy mail!</h2>
+            <p>the easiest way to contact me is through email! i don't really check my social media messages, so please direct questions to my email instead 👍</p>
+            <img src="static/img/email_graphic.jpg" alt="email graphic" class="email-graphic" />
+            <p>email me at: <span class="email-copy" id="copy-email" title="Click to copy">katzinlimbo@proton.me</span><br />or press the button below to open your mail app.</p>
+            <a href="mailto:katzinlimbo@proton.me" class="btn-primary">send me an email!</a>
+        </div>
+    </div>
+
+    <!-- Downloadables Window -->
+    <div id="downloads-window" class="window content-window downloads-window" style="display: none;">
+        <div class="window-titlebar downloads-titlebar" data-window="downloads-window">
+            <span class="window-title">downloadables</span>
+            <button class="window-close" data-close="downloads-window">[x]</button>
+        </div>
+        <div class="window-content scrollable downloads-content">
+            <div class="downloads-notice">
+                here's some free downloadable content that i personally use!<br />
+                everything here is designed by SharYap(my inspiration). enjoy :)
+            </div>
+            <div class="downloads-grid">
+                <div class="download-item">
+                    <img src="static/img/wolflink.jpg" alt="Wolf Link" class="download-thumb" />
+                    <h4>Wolf Link</h4>
+                    <p class="download-type">Sticker Pack</p>
+                    <div class="download-card">
+                        <p class="download-desc">from "texting"</p>
+                        <div class="download-icons">
+                            <a href="#" title="Telegram"><img src="static/img/tele.jpg" alt="Telegram" width="32" /></a>
+                            <a href="#" title="Discord"><img src="static/img/discord_light.jpg" alt="Discord" width="32" /></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="download-item">
+                    <img src="static/img/milkpudding.jpg" alt="Milk Pudding" class="download-thumb" />
+                    <h4>Milk Pudding</h4>
+                    <p class="download-type">Sticker Pack</p>
+                    <div class="download-card">
+                        <p class="download-desc">personal project</p>
+                        <div class="download-icons">
+                            <a href="#" title="Telegram"><img src="static/img/tele.jpg" alt="Telegram" width="32" /></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="download-item">
+                    <img src="static/img/linkfishing.webp" alt="Fishing Link" class="download-thumb" />
+                    <h4>Fishing Link</h4>
+                    <p class="download-type">Wallpaper</p>
+                    <div class="download-card">
+                        <p class="download-desc">fan art for Zelda 35th anniv</p>
+                        <div class="download-icons">
+                            <a href="#" title="Ko-fi"><img src="static/img/kofi.jpg" alt="Ko-fi" width="32" /></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="download-item">
+                    <img src="static/img/cover.jpg" alt="Frog Pond" class="download-thumb" />
+                    <h4>Frog Pond</h4>
+                    <p class="download-type">Game</p>
+                    <div class="download-card">
+                        <p class="download-desc">a desktop idler with frogs</p>
+                        <div class="download-icons">
+                            <a href="https://sharyap.itch.io/frog-pond" target="_blank" title="itch.io"><img src="static/img/itch-io.jpg" alt="itch.io" width="32" /></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Lightbox -->
+    <div id="gallery-lightbox" class="lightbox">
+        <button id="close-lightbox" class="lightbox-close">×</button>
+        <img id="lightbox-image" src="" alt="" />
+        <p id="lightbox-caption"></p>
+    </div>
+
+    <!-- Froggert Character -->
+    <button id="froggert" class="froggert">
+        <img src="static/img/froggert_stop.webp" alt="froggert" class="theme-light" />
+        <img src="static/img/froggert_stop_dark.webp" alt="froggert" class="theme-dark" />
+    </button>
+
+    <!-- Copyright Footer -->
+    <footer class="copyright-footer">
+        © 2026 Henry
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
