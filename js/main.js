@@ -9,7 +9,8 @@ let sounds = {
     darkMode: null,
     frogHover: null,
     bgm: null,
-    clickSfx: null  // For sound toggle button
+    clickSfx: null,  // For sound toggle button
+    star: null  // For star hover
 };
 
 let soundsEnabled = true;  // Audio on by default
@@ -63,6 +64,11 @@ function initSounds() {
         volume: 0.3
     });
 
+    sounds.star = new Howl({
+        src: ['sounds/star.mp3'],  // Star hover
+        volume: 0.3
+    });
+
     // Load sound preference from localStorage (default to true if not set)
     const savedSoundPref = localStorage.getItem('soundsEnabled');
     if (savedSoundPref === null) {
@@ -89,21 +95,35 @@ function playSound(soundName) {
 function initTheme() {
     const savedTheme = localStorage.getItem('theme') || 'light';
     document.body.className = savedTheme + '-mode';
+
+    // Set wave divider gradient based on theme
+    const wavePath = document.querySelector('.wave-path');
+    if (wavePath) {
+        const gradientUrl = savedTheme === 'dark' ? 'url(#wave-gradient-dark)' : 'url(#wave-gradient-light)';
+        wavePath.setAttribute('fill', gradientUrl);
+    }
 }
 
 function toggleTheme() {
     const body = document.body;
     const isLight = body.classList.contains('light-mode');
+    const wavePath = document.querySelector('.wave-path');
 
     if (isLight) {
         body.classList.remove('light-mode');
         body.classList.add('dark-mode');
         localStorage.setItem('theme', 'dark');
+        if (wavePath) {
+            wavePath.setAttribute('fill', 'url(#wave-gradient-dark)');
+        }
         playSound('darkMode');
     } else {
         body.classList.remove('dark-mode');
         body.classList.add('light-mode');
         localStorage.setItem('theme', 'light');
+        if (wavePath) {
+            wavePath.setAttribute('fill', 'url(#wave-gradient-light)');
+        }
         playSound('lightMode');
     }
 }
@@ -328,15 +348,27 @@ let froggertPlaying = false;
 
 function setupFroggert() {
     const froggert = document.getElementById('froggert');
+    const froggertImgLight = froggert.querySelector('.theme-light');
+    const froggertImgDark = froggert.querySelector('.theme-dark');
 
     froggert.addEventListener('click', () => {
         froggertPlaying = !froggertPlaying;
 
-        if (froggertPlaying && sounds.bgm) {
-            sounds.bgm.play();
+        if (froggertPlaying) {
+            // Switch to play images
+            froggertImgLight.src = 'static/img/froggert_play.webp';
+            froggertImgDark.src = 'static/img/froggert_play_dark.webp';
+            if (sounds.bgm) {
+                sounds.bgm.play();
+            }
             playSound('clickGeneral');
-        } else if (sounds.bgm) {
-            sounds.bgm.stop();
+        } else {
+            // Switch to stop images
+            froggertImgLight.src = 'static/img/froggert_stop.webp';
+            froggertImgDark.src = 'static/img/froggert_stop_dark.webp';
+            if (sounds.bgm) {
+                sounds.bgm.stop();
+            }
             playSound('clickGeneral');
         }
     });
@@ -354,6 +386,10 @@ function setupStarButton() {
 
     starButton.addEventListener('click', () => {
         openWindow('downloads');  // Plays collapsible_open sound
+    });
+
+    starButton.addEventListener('mouseenter', () => {
+        playSound('star');
     });
 }
 

@@ -13,6 +13,31 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="light-mode">
+    <!-- Animated Wave Divider -->
+    <svg class="wave-divider" viewBox="0 0 1440 50" preserveAspectRatio="none">
+        <defs>
+            <linearGradient id="wave-gradient-light" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#f8f9fa;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#A0D2FF;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="wave-gradient-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#1a1a1a;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#2d5a7a;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+        <path class="wave-path" fill="url(#wave-gradient-light)" d="M0,25 C180,15 360,35 540,25 C720,15 900,35 1080,25 C1260,15 1380,25 1440,25 L1440,0 L0,0 Z">
+            <animate attributeName="d"
+                     dur="12s"
+                     repeatCount="indefinite"
+                     values="
+                         M0,25 C180,15 360,35 540,25 C720,15 900,35 1080,25 C1260,15 1380,25 1440,25 L1440,0 L0,0 Z;
+                         M0,25 C180,35 360,15 540,25 C720,35 900,15 1080,25 C1260,35 1380,25 1440,25 L1440,0 L0,0 Z;
+                         M0,25 C180,20 360,30 540,25 C720,20 900,30 1080,25 C1260,20 1380,25 1440,25 L1440,0 L0,0 Z;
+                         M0,25 C180,30 360,20 540,25 C720,30 900,20 1080,25 C1260,30 1380,25 1440,25 L1440,0 L0,0 Z;
+                         M0,25 C180,15 360,35 540,25 C720,15 900,35 1080,25 C1260,15 1380,25 1440,25 L1440,0 L0,0 Z" />
+        </path>
+    </svg>
+
     <!-- Top Navigation Icons -->
     <nav class="top-nav">
         <button id="theme-toggle" class="nav-icon" title="Toggle theme">

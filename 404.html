@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found</title>
+    <script>
+        // Apply theme immediately to prevent flash
+        (function() {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.className = theme + '-mode';
+        })();
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            transition: background 0.3s ease;
+        }
+
+        /* Animated wavy dividing line */
+        body > svg.wave-divider {
+            position: absolute;
+            bottom: 32%;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            z-index: 2;
+            pointer-events: none;
+            transform: translateY(0);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        /* Light Mode */
+        html.light-mode body {
+            background: linear-gradient(180deg, #f8f9fa 0%, #f8f9fa 65%, #A0D2FF 65%, #7EC8E3 100%);
+        }
+
+        /* Dark Mode */
+        html.dark-mode body {
+            background: linear-gradient(180deg, #1a1a1a 0%, #1a1a1a 65%, #2d5a7a 65%, #4a7a9f 100%);
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -50%;
+            width: 200%;
+            height: 40%;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 800px 300px at 25% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse 600px 250px at 75% 60%, rgba(255, 255, 255, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse 700px 280px at 50% 55%, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+            animation: wave-flow 15s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -50%;
+            width: 200%;
+            height: 40%;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 900px 320px at 60% 45%, rgba(255, 255, 255, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse 750px 290px at 15% 55%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse 650px 260px at 85% 50%, rgba(255, 255, 255, 0.18) 0%, transparent 50%);
+            animation: wave-flow-reverse 18s ease-in-out infinite;
+        }
+
+        @keyframes wave-flow {
+            0% {
+                transform: translateX(0) translateY(0) scale(1) rotate(0deg);
+                opacity: 0.8;
+            }
+            20% {
+                transform: translateX(-4%) translateY(-12px) scale(1.03) rotate(0.5deg);
+                opacity: 0.9;
+            }
+            40% {
+                transform: translateX(-10%) translateY(-5px) scale(1.01) rotate(-0.3deg);
+                opacity: 0.95;
+            }
+            60% {
+                transform: translateX(-16%) translateY(-18px) scale(1.04) rotate(0.4deg);
+                opacity: 0.85;
+            }
+            80% {
+                transform: translateX(-22%) translateY(-8px) scale(1.02) rotate(-0.2deg);
+                opacity: 0.92;
+            }
+            100% {
+                transform: translateX(-28%) translateY(-14px) scale(1) rotate(0deg);
+                opacity: 0.88;
+            }
+        }
+
+        @keyframes wave-flow-reverse {
+            0% {
+                transform: translateX(0) translateY(0) scale(1) rotate(0deg);
+                opacity: 0.75;
+            }
+            20% {
+                transform: translateX(3%) translateY(-15px) scale(1.02) rotate(-0.4deg);
+                opacity: 0.85;
+            }
+            40% {
+                transform: translateX(8%) translateY(-22px) scale(1.05) rotate(0.3deg);
+                opacity: 0.8;
+            }
+            60% {
+                transform: translateX(14%) translateY(-10px) scale(1.01) rotate(-0.5deg);
+                opacity: 0.9;
+            }
+            80% {
+                transform: translateX(20%) translateY(-17px) scale(1.03) rotate(0.2deg);
+                opacity: 0.82;
+            }
+            100% {
+                transform: translateX(26%) translateY(-12px) scale(1) rotate(0deg);
+                opacity: 0.78;
+            }
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 72px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 16px;
+            transition: color 0.3s ease;
+        }
+
+        html.dark-mode h1 {
+            color: white;
+        }
+
+        p {
+            font-size: 24px;
+            color: #4a5568;
+            margin-bottom: 32px;
+            transition: color 0.3s ease;
+        }
+
+        html.dark-mode p {
+            color: #cbd5e0;
+        }
+
+        .btn-home {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+        }
+
+        .btn-home:hover {
+            background: #fb8c00;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 152, 0, 0.4);
+        }
+
+        .btn-home:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Wave Divider -->
+    <svg class="wave-divider" viewBox="0 0 1440 50" preserveAspectRatio="none">
+        <defs>
+            <linearGradient id="wave-gradient-light" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#f8f9fa;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#A0D2FF;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="wave-gradient-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#1a1a1a;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#2d5a7a;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+        <path class="wave-path" fill="url(#wave-gradient-light)" d="M0,25 C180,15 360,35 540,25 C720,15 900,35 1080,25 C1260,15 1380,25 1440,25 L1440,0 L0,0 Z">
+            <animate attributeName="d"
+                     dur="12s"
+                     repeatCount="indefinite"
+                     values="
+                         M0,25 C180,15 360,35 540,25 C720,15 900,35 1080,25 C1260,15 1380,25 1440,25 L1440,0 L0,0 Z;
+                         M0,25 C180,35 360,15 540,25 C720,35 900,15 1080,25 C1260,35 1380,25 1440,25 L1440,0 L0,0 Z;
+                         M0,25 C180,20 360,30 540,25 C720,20 900,30 1080,25 C1260,20 1380,25 1440,25 L1440,0 L0,0 Z;
+                         M0,25 C180,30 360,20 540,25 C720,30 900,20 1080,25 C1260,30 1380,25 1440,25 L1440,0 L0,0 Z;
+                         M0,25 C180,15 360,35 540,25 C720,15 900,35 1080,25 C1260,15 1380,25 1440,25 L1440,0 L0,0 Z" />
+        </path>
+    </svg>
+
+    <script>
+        // Set wave gradient based on theme
+        (function() {
+            const theme = document.documentElement.className.replace('-mode', '');
+            const wavePath = document.querySelector('.wave-path');
+            if (wavePath) {
+                const gradientUrl = theme === 'dark' ? 'url(#wave-gradient-dark)' : 'url(#wave-gradient-light)';
+                wavePath.setAttribute('fill', gradientUrl);
+            }
+        })();
+    </script>
+
+    <div class="content">
+        <h1>Oops!</h1>
+        <p>I think you're lost.</p>
+        <a href="index.html" class="btn-home">Let's go back home.</a>
+    </div>
+</body>
+</html>
