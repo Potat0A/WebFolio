@@ -81,6 +81,28 @@ function initSounds() {
     if (!soundsEnabled && window.Howler) {
         Howler.mute(true);
     }
+
+    // Set initial icon based on sound state
+    updateSoundIcon();
+}
+
+function updateSoundIcon() {
+    const soundIconLight = document.getElementById('sound-icon-light');
+    const soundIconDark = document.getElementById('sound-icon-dark');
+
+    if (soundIconLight && soundIconDark) {
+        if (soundsEnabled) {
+            soundIconLight.src = 'static/img/sfx_on_light.webp';
+            soundIconDark.src = 'static/img/sfx_on_dark.webp';
+            soundIconLight.alt = 'sound on';
+            soundIconDark.alt = 'sound on';
+        } else {
+            soundIconLight.src = 'static/img/sfx_off_light.jpg';
+            soundIconDark.src = 'static/img/sfx_off_dark.webp';
+            soundIconLight.alt = 'sound off';
+            soundIconDark.alt = 'sound off';
+        }
+    }
 }
 
 function playSound(soundName) {
@@ -138,6 +160,9 @@ function toggleSound() {
     if (window.Howler) {
         Howler.mute(!soundsEnabled);
     }
+
+    // Update sound icon images
+    updateSoundIcon();
 
     // Play click_sfx sound when toggling (if enabling sound)
     if (soundsEnabled && sounds.clickSfx) {
@@ -324,7 +349,7 @@ function setupEmailCopy() {
 
     copyButton.addEventListener('click', async () => {
         try {
-            await navigator.clipboard.writeText('hi@sharyap.com');
+            await navigator.clipboard.writeText('katzinlimbo@proton.me');
             playSound('clickGeneral');
 
             // Show temporary notification
@@ -336,7 +361,7 @@ function setupEmailCopy() {
             }, 2000);
         } catch (err) {
             console.error('Failed to copy:', err);
-            alert('Email: hi@sharyap.com');
+            alert('Email: katzinlimbo@proton.me');
         }
     });
 }
